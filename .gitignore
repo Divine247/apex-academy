@@ -1,0 +1,23 @@
+# Database configuration (contains passwords)
+config/db.php
+
+# Dependencies
+vendor/
+node_modules/
+
+# Environment files
+.env
+
+# Uploaded media files (optional—keep if small)
+assets/media/*
+!assets/media/.gitkeep
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# XAMPP / IDE
+*.log
+*.tmp
+.vscode/
+.idea/

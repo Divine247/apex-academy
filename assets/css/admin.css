@@ -1,0 +1,232 @@
+:root{--primary:#0d6efd;--dark:#0b2a3b;--muted:#6c757d}
+body.admin-layout{background:#f6f8fa}
+.admin-sidebar{position:fixed;left:0;top:0;bottom:0;width:240px;z-index:1030;overflow:auto;box-shadow:2px 0 12px rgba(0,0,0,.08)}
+.admin-sidebar .nav-link{color:rgba(255,255,255,.88);padding:.9rem .95rem;border-radius:.35rem;margin:.15rem 0}
+.admin-sidebar .nav-link:hover{background:rgba(255,255,255,.03);text-decoration:none}
+.admin-sidebar .nav-link.active{background:linear-gradient(90deg,var(--primary),#198cff);box-shadow:0 6px 18px rgba(13,110,253,.12)}
+.admin-sidebar .logo{width:44px;height:44px;font-weight:700}
+.admin-topbar{position:fixed;left:240px;right:0;top:0;height:64px;background:#fff;border-bottom:1px solid #e6e9ee;display:flex;align-items:center;padding:0 1rem;z-index:1020}
+.admin-content{margin-left:240px;padding:84px 24px 48px}
+
+/* Compact / minimized sidebar */
+body.sidebar-mini .admin-sidebar{width:72px}
+body.sidebar-mini .admin-sidebar .brand-text{display:none}
+body.sidebar-mini .admin-sidebar .logo{width:40px;height:40px}
+body.sidebar-mini .admin-sidebar .nav-link .nav-text{display:none}
+body.sidebar-mini .admin-sidebar .nav-link i{margin-right:0}
+body.sidebar-mini .admin-topbar{left:72px}
+body.sidebar-mini .admin-content{margin-left:72px}
+
+/* transition for smooth collapse */
+.admin-sidebar, .admin-topbar, .admin-content{transition:left .18s ease, margin-left .18s ease, width .18s ease}
+
+/* When sidebar is minimized, nudge the top navbar brand so text is visible */
+body.sidebar-mini .navbar-brand{margin-left:32px}
+.card-compact{padding:1rem;border-radius:.7rem;box-shadow:0 6px 18px rgba(16,24,40,.06)}
+.stat-card{display:flex;align-items:center;justify-content:space-between;padding:1rem}
+.stat-card .icon{width:56px;height:56px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff}
+.table-actions .btn{margin-right:.35rem}
+.search-filter{display:flex;gap:.5rem;align-items:center}
+@media(max-width:991px){
+  .admin-sidebar{left:-260px;transition:all .25s}
+  body.sidebar-open .admin-sidebar{left:0}
+  .admin-topbar{left:0}
+  .admin-content{margin-left:0;padding-top:120px}
+  /* overlay when sidebar open */
+  .sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:1025;display:none}
+  body.sidebar-open .sidebar-overlay{display:block}
+}
+
+/* Small tweaks for better mobile layout */
+@media(max-width:576px){
+  .stat-card .h3{font-size:1.25rem}
+  .stat-card .h6{font-size:.8rem}
+}
+
+/* Make footer full width */
+footer {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Ensure the body and html are full width */
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Sticky footer setup */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.site-content {
+  flex: 1 0 auto;
+}
+
+footer {
+  flex-shrink: 0;
+  width: 100%;
+}
+/* Force footer below sidebar */
+footer {
+    position: relative;
+    z-index: 1;
+    clear: both;
+}
+
+/* If sidebar is fixed, adjust main content */
+@media (min-width: 992px) {
+    footer {
+        margin-left: 0;
+        width: 100% !important;
+    }
+}
+
+/* Sidebar */
+.admin-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 250px;
+  height: 100vh;
+  background: #1a1a2e;
+  color: white;
+  z-index: 1000;
+  overflow-y: auto;
+  padding-top: 0;
+}
+
+.admin-sidebar .sidebar-header {
+  padding: 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.admin-sidebar .nav-link {
+  color: rgba(255, 255, 255, 0.7) !important;
+  padding: 10px 15px;
+  border-radius: 6px;
+  margin-bottom: 2px;
+  display: block;
+  text-decoration: none;
+}
+
+.admin-sidebar .nav-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white !important;
+}
+
+.admin-sidebar .nav-link.active {
+  background: rgba(255, 255, 255, 0.15);
+  color: white !important;
+  font-weight: 600;
+}
+
+/* Topbar */
+.admin-topbar {
+  margin-left: 250px;
+  padding: 12px 20px;
+  background: white;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 99;
+}
+
+/* Content */
+.admin-content {
+  margin-left: 250px;
+  padding: 20px;
+  background: #f5f6fa;
+  min-height: calc(100vh - 60px);
+}
+
+/* Sidebar overlay for mobile */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+}
+
+/* Mobile responsive */
+@media (max-width: 991px) {
+  .admin-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    z-index: 1050;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+
+  .admin-sidebar.show {
+    transform: translateX(0);
+  }
+
+  .sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1040;
+  }
+
+  .sidebar-overlay.show {
+    display: block;
+  }
+}
+
+  .admin-topbar,
+  .admin-content {
+    margin-left: 0;
+  }
+
+
+/* Card Styles */
+.card-compact {
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.stat-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem;
+}
+
+.stat-card .icon {
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  color: white;
+  font-size: 1.2rem;
+}
+
+/* Nav text hide on minimize */
+.sidebar-minimized .nav-text {
+  display: none;
+}
+
